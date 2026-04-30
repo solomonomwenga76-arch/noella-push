@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <style>
+                body {
+                  background-color: white;
+                }
+
+                :root {
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --secondary: #ec4899;
+    --dark: #1f2937;
+    --light: #f3f4f6;
+    --white: #ffffff;
+    --gray: #9ca3af;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--dark);
+    background-color: var(--light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+nav {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+    cursor: pointer;
+}
+
+.nav-links li a:hover, .nav-links li a.active {
+    color: var(--primary);
+}
+
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--primary);
+    transition: var(--transition);
+}
+
+.nav-links li a:hover::after, .nav-links li a.active::after {
+    width: 100%;
+}
+
+/* Page Structure */
+.page-section {
+    display: none;
+    min-height: 100vh;
+    padding-top: 80px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.page-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(10px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* Home Page Styles */
+.hero {
+    background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('https://public_source/db40bf48-ef3d-470e-ba0b-28a7d0aef8db/179c03ed6-ee28-4eab-84dd-4589f2d45b58.png');
+    background-size: cover;
+    background-position: center;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    color: #4b5563;
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background-color: var(--primary);
+    color: var(--white);
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+}
+
+.btn:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.features {
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.feature-card {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: var(--transition);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.feature-icon {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+}
+
+/* About Page Styles */
+.about-header {
+    background-color: var(--white);
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.about-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 1rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.team-section {
+    background-color: var(--white);
+    padding: 5rem 2rem;
+    text-align: center;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 3rem auto 0;
+}
+
+.team-member {
+    text-align: center;
+}
+
+.member-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background-color: #e5e7eb;
+    margin: 0 auto 1.5rem;
+    overflow: hidden;
+    border: 4px solid var(--white);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.member-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.contact-container {
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.contact-info h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.info-item i {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(79, 70, 229, 0.1);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+}
+
+.contact-form {
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark);
+    color: var(--white);
+    padding: 3rem 2rem;
+    text-align: center;
+    margin-top: auto;
+}
+
+.social-links {
+    margin-top: 1.5rem;
+}
+
+.social-links a {
+    color: var(--white);
+    font-size: 1.5rem;
+    margin: 0 1rem;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    color: var(--secondary);
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 { 
+        font-size: 2.5rem; 
+    }
+    
+    .about-content, 
+    .contact-container { 
+        grid-template-columns: 1fr; 
+    }
+    
+    .nav-links { 
+        display: none; 
+    }
+}
+
+
+              </style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upstyle Creative Agency</title>
+    <!-- Fontsource for Inter Font -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@4.5.15/index.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo" onclick="showPage('home')">Upscale.</div>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+                <li><a onclick="showPage('about')" id="nav-about">About Us</a></li>
+                <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page 1: Home -->
+    <section id="home" class="page-section active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Designing the Future<br>of Digital Experience</h1>
+                <p>We are a creative agency focused on building brands that matter. Clean aesthetics, powerful functionality, and user-centric design.</p>
+                <button class="btn" onclick="showPage('contact')">Start a Project</button>
+            </div>
+        </div>
+
+        <div class="features">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2>Our Expertise</h2>
+                <p style="color: var(--gray);">What we bring to the table</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-paint-brush feature-icon"></i>
+                    <h3>UI/UX Design</h3>
+                    <p style="margin-top: 1rem; color: #6b7280;">Crafting intuitive interfaces that delight users and drive engagement through thoughtful design systems.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-code feature-icon"></i>
+                    <h3>Web Development</h3>
+                    <p style="margin-top: 1rem; color: #6b7280;">Building robust, scalable, and high-performance websites using modern technologies and best practices.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-rocket feature-icon"></i>
+                    <h3>Brand Strategy</h3>
+                    <p style="margin-top: 1rem; color: #6b7280;">Defining your unique voice and visual identity to stand out in a crowded digital marketplace.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 2: About -->
+    <section id="about" class="page-section">
+        <div class="about-header">
+            <h1>Who We Are</h1>
+            <p style="color: var(--gray); margin-top: 1rem;">The minds behind the magic</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Driven by Passion, Defined by Quality</h2>
+                <p style="margin-bottom: 1.5rem; color: #4b5563;">Founded in 2023, Upscale started with a simple mission: to make the web a more beautiful and functional place. We believe that good design is invisible—it just works.</p>
+                <p style="color: #4b5563;">Our team consists of diverse thinkers, creators, and problem solvers who are passionate about pushing the boundaries of what's possible on the web.</p>
+                
+                <div style="margin-top: 2rem; display: flex; gap: 2rem;">
+                    <div>
+                        <h3 style="font-size: 2rem; color: var(--primary);">50+</h3>
+                        <p style="color: var(--gray);">Projects Completed</p>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 2rem; color: var(--primary);">12</h3>
+                        <p style="color: var(--gray);">Team Members</p>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 2rem; color: var(--primary);">100%</h3>
+                        <p style="color: var(--gray);">Client Satisfaction</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="https://image.qwenlm.ai/public_source/db40bf48-ef3d-470e-ba0b-28a7d0aef8db/1a3e11629-1161-4967-a2e9-73c77d30bf8a.png" alt="Our Team Working">
+            </div>
+        </div>
+
+        <div class="team-section">
+            <h2>Meet the Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <div style="width:100%; height:100%; background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);"></div>
+                    </div>
+                    <h3>Noelle Jenkins</h3>
+                    <p style="color: var(--gray);">Creative Director</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <div style="width:100%; height:100%; background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);"></div>
+                    </div>
+                    <h3>David Smith</h3>
+                    <p style="color: var(--gray);">Lead Developer</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <div style="width:100%; height:100%; background: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%);"></div>
+                    </div>
+                    <h3>Emily Maria</h3>
+                    <p style="color: var(--gray);">UX Strategist</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 3: Contact -->
+    <section id="contact" class="page-section">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Let's Talk Business</h2>
+                <p style="margin-bottom: 2rem; color: #4b5563;">Ready to start your next project? Fill out the form or reach out to us directly. We usually respond within 24 hours.</p>
+                
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>123 Innovation Drive, Tech City, TC 90210</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>hello@upscale.agency</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+1 (567) 123-4567</span>
+                </div>
+
+                <div style="margin-top: 3rem;">
+                    <img src="https://public_source/db40bf48-ef3d-470e-ba0b-28a7d0aef8db/1d2055f21-08cd-4b22-bbdf-2ec13acafbc4.png" alt="Contact" style="width: 100%; border-radius: 1rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);">
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form onsubmit="event.preventDefault(); alert('Thank you! We will contact you soon.');">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea rows="5" placeholder="Tell us about your project..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo" style="margin-bottom: 1rem;">Lumina.</div>
+        <p>&copy; 2026 Upscale Creative Agency. All rights reserved.</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-dribbble"></i></a>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+              <script>
+                              function showPage(pageId) {
+    // Hide all pages
+    const pages = document.querySelectorAll('.page-section');
+    pages.forEach(page => {
+        page.classList.remove('active');
+    });
+
+    // Remove active class from nav links
+    const navLinks = document.querySelectorAll('.nav-links a');
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+    });
+
+    // Show selected page
+    document.getElementById(pageId).classList.add('active');
+    
+    // Add active class to corresponding nav link
+    document.getElementById('nav-' + pageId).classList.add('active');
+
+    // Scroll to top
+    window.scrollTo(0, 0);
+}
+
+
+              </script>
+                        </body>
+                        </html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <t<!itle>Student Registration & Grading System</title>
+    <style>
+        /* CSS to match your uploaded image */
+        body {
+            background-color: #f4f4f4;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .registration-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 380px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+            font-size: 26px;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #3d7e23;
+        }
+
+        /* The specific green from your screenshot */
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #3d7e23; 
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #2e5f1a;
+        }
+
+        #gradeResult {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none; /* Hidden until calculated */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="registration-card">
+        <h1>Student Registration</h1>
+        
+        <form id="studentForm">
+            <div class="form-group">
+                <input type="text" id="fullName" placeholder="Full Name">
+            </div>
+
+            <div class="form-group">
+                <input type="email" id="email" placeholder="Email">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="homeCounty" placeholder="Home County">
+            </div>
+
+            <div class="form-group">
+                <input type="password" id="password" placeholder="Password">
+            </div>
+
+            <div class="form-group">
+                <input type="number" id="age" placeholder="Age">
+            </div>
+
+            <div class="form-group">
+                <select id="programme">
+                    <option value="" disabled selected>Select Student Programme</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="IT">Information Technology</option>
+                    <option value="BBIT">BBIT</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <input type="number" id="score" placeholder="Enter Score (0-100)">
+            </div>
+
+            <div id="gradeResult"></div>
+
+            <button type="button" onclick="processForm()">Register & Check Grade</button>
+        </form>
+    </div>
+
+    <script>
+        function processForm() {
+            // 1. Get Values
+            const name = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const county = document.getElementById('homeCounty').value.trim();
+            const pass = document.getElementById('password').value.trim();
+            const prog = document.getElementById('programme').value;
+            const score = document.getElementById('score').value;
+            const resultDiv = document.getElementById('gradeResult');
+
+            // 2. JavaScript Validation (Assignment Requirement)
+            if (!name || !email || !county || !pass || !prog || score === "") {
+                alert("Please fill in all fields, including the score!");
+                return;
+            }
+
+            // 3. Grading Logic
+            let grade, remarks, color;
+            const s = Number(score);
+
+            if (s >= 70 && s <= 100) { grade = "A"; remarks = "Excellent"; color = "#2e5f1a"; }
+            else if (s >= 60) { grade = "B"; remarks = "Good"; color = "#3d7e23"; }
+            else if (s >= 50) { grade = "C"; remarks = "Satisfactory"; color = "#f39c12"; }
+            else if (s >= 40) { grade = "D"; remarks = "Fair"; color = "#e67e22"; }
+            else if (s >= 0 && s < 40) { grade = "E"; remarks = "Fail"; color = "#c0392b"; }
+            else {
+                alert("Please enter a valid score between 0 and 100");
+                return;
+            }
+
+            // 4. Display Result
+            resultDiv.style.display = "block";
+            resultDiv.style.color = color;
+            resultDiv.style.border = `1px solid ${color}`;
+            resultDiv.innerHTML = `Registration Successful!<br>Grade: ${grade} - ${remarks}`;
+        }
+    </script>
+
+</body>
+</html>
